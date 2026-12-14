@@ -1,6 +1,6 @@
 # MCP setup
 
-Use CLI 0.9.0. Start an agent-managed session over stdio or a separate
+Use CLI 0.10.0. Start an agent-managed session over stdio or a separate
 server over authenticated loopback HTTP. A session starts with the files
 in the launch scope. In a writable folder, `ldl_create` can register a new
 requirements file even when the folder starts empty.
@@ -14,7 +14,7 @@ with `incoming: true` to trace those links backward.
 ## Agent-managed stdio
 
 In the MCP host, use the installed `ldl` as the command. Set the argument
-array to `["mcp", "--file", "/absolute/path/to/discount.ldl.ton", "--stdio"]`
+array to `["mcp", "--file", "/absolute/path/to/discount.ldl", "--stdio"]`
 and substitute your absolute path. Repeat `--file` for explicit files,
 or use `--folder DIR` with optional `--recursive` or `--workspace FILE`.
 Add `--read-only` for an inspection session. Stdout carries protocol
@@ -23,14 +23,14 @@ messages and stderr carries startup details. The process exits on EOF.
 Call `ldl_files` with `{}` to check the scope. Use `ldl_get` with
 `{"kind":"requirement","id":"D1"}` to inspect the first discount rule.
 In a multi-file session include the listed `file` when needed to select it.
-[Workspace and query parameters](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.9.0/docs/editing.md#workspace-queries).
+[Workspace and query parameters](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.10.0/docs/editing.md#workspace-queries).
 
 ## Streamable HTTP
 
 Run this PowerShell example from the directory containing the draft.
 
 ```powershell
-$server = ldl mcp --file discount.ldl.ton --background | ConvertFrom-Json
+$server = ldl mcp --file discount.ldl --background | ConvertFrom-Json
 $headers = @{ Authorization = 'Bearer ' + [IO.File]::ReadAllText($server.tokenFile) }
 ```
 
@@ -48,7 +48,7 @@ Invoke-RestMethod -Method Post -Uri $server.stopUrl -Headers $headers
 
 To close one HTTP session and discard its unsaved edits, send DELETE
 to the MCP URL with the Authorization and `Mcp-Session-Id` headers.
-[Transport, tools and shutdown](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.9.0/docs/editing.md#mcp).
+[Transport, tools and shutdown](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.10.0/docs/editing.md#mcp).
 
 ## Review one staged transaction
 
@@ -84,4 +84,4 @@ hash as `ifSha256`, or discard with `ldl_discard`. Use `ldl_undo`
 and `ldl_redo` for the staged transaction. If disk changes while the
 buffer is dirty, inspect the diff before discarding or reconciling the
 draft. Use `ldl_save_all` for multiple dirty files.
-[Complete tool inventory](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.9.0/docs/editing.md#tool-reference).
+[Complete tool inventory](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.10.0/docs/editing.md#tool-reference).

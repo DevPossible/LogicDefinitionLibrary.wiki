@@ -1,24 +1,24 @@
 # Merge troubleshooting
 
-Run from a CLI 0.9.0 source checkout with fresh output paths. A bundle
+Run from a CLI 0.10.0 source checkout with fresh output paths. A bundle
 preserves the original bytes. A merge writes a new editable library.
 Resolution selects a consumer's pinned roots and their dependencies.
 
 ## Try both kinds of output
 
 ```sh
-ldl bundle docs/examples/discount.ldl.ton docs/examples/round.ldl.ton docs/examples/discount.consumer.ton --out pricing.bundle.ton
-ldl plan --bundle pricing.bundle.ton --manifest discount.consumer.ton
-ldl unbundle pricing.bundle.ton --out originals
-ldl merge docs/examples/discount.ldl.ton docs/examples/round.ldl.ton --domain pricing --id example/pricing --version 1.0.0 --out pricing.ldl.ton
-ldl read pricing.ldl.ton
-ldl list pricing.ldl.ton --kind function
+ldl bundle docs/examples/discount.ldl docs/examples/round.ldl docs/examples/discount.consumer.ldl --out pricing.bundle.ldl
+ldl plan --bundle pricing.bundle.ldl --manifest discount.consumer.ldl
+ldl unbundle pricing.bundle.ldl --out originals
+ldl merge docs/examples/discount.ldl docs/examples/round.ldl --domain pricing --id example/pricing --version 1.0.0 --out pricing.ldl
+ldl read pricing.ldl
+ldl list pricing.ldl --kind function
 ```
 
 The promoted `pricing` domain carries both functions and rewrites the
 pinned rounding call to a local call. Keep the bundle when consumers need
 the original manifests and reviewed pins.
-[Bundle and merge guide](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.9.0/docs/composition.md).
+[Bundle and merge guide](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.10.0/docs/composition.md).
 
 ## Resolve a failed merge
 
@@ -33,4 +33,4 @@ the original manifests and reviewed pins.
 
 After a merge, review its identity, origin comments, key mapping and
 profile checks. Review the exact new bytes before introducing consumer
-pins. [Merge constraints](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.9.0/docs/composition.md#create-an-editable-library).
+pins. [Merge constraints](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.10.0/docs/composition.md#create-an-editable-library).

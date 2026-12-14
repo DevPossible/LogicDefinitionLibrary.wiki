@@ -8,10 +8,10 @@
 - [Merge troubleshooting](Merge-troubleshooting)
 - [Recovery and rollback](Recovery-and-rollback)
 
-**Release 0.9.0**
+**Release 0.10.0**
 
-- [Source README](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.9.0/README.md)
-- [CLI reference](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.9.0/docs/cli.md)
-- [TON authoring](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.9.0/docs/ton.md)
-- [Release notes](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.9.0/docs/releases/0.9.0.md)
+- [Source README](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.10.0/README.md)
+- [CLI reference](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.10.0/docs/cli.md)
+- [TON authoring](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.10.0/docs/ton.md)
+- [Release notes](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.10.0/docs/releases/0.10.0.md)
 - [LDLSpec.com](https://ldlspec.com/)
