@@ -1,6 +1,6 @@
 # Editing and workspace recipes
 
-Use CLI 0.8.1 and PowerShell 7. Make a disposable copy from the source
+Use CLI 0.9.0 and PowerShell 7. Make a disposable copy from the source
 checkout. The commands below run in the copy.
 
 ```powershell
@@ -44,7 +44,7 @@ if ((Get-FileHash discount.ldl.ton).Hash -ne $saved) { throw 'File changed' }
 
 The error names `RQ3` because deleting it would leave the case with an
 unresolved key. Recompute a preview if the source hash changes.
-[Property flags and test sources](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.8.1/docs/editing.md#test-sources).
+[Property flags and test sources](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.9.0/docs/editing.md#test-sources).
 
 ## Trace links and rename across the workspace
 
@@ -68,4 +68,4 @@ applying. Use `--repin` when you have reviewed the changed draft pins.
 References outside the selected files can require a separate search.
 Read-only dependents and stale revisions stop the save. Repeat the
 preview after reconciling the affected drafts.
-[Workspace scope and manifests](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.8.1/docs/editing.md#workspace-queries).
+[Workspace scope and manifests](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.9.0/docs/editing.md#workspace-queries).

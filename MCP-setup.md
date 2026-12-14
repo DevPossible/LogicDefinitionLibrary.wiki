@@ -1,8 +1,15 @@
 # MCP setup
 
-Use CLI 0.8.1. Start an agent-managed session over stdio or a separate
-server over authenticated loopback HTTP. Each launch fixes the set of
-files the client can see.
+Use CLI 0.9.0. Start an agent-managed session over stdio or a separate
+server over authenticated loopback HTTP. A session starts with the files
+in the launch scope. In a writable folder, `ldl_create` can register a new
+requirements file even when the folder starts empty.
+
+Preview with `file`, `id` and `title`. Review the document and destination,
+then repeat with `apply: true` and the returned `sha256` as `ifSha256`.
+This creates the file immediately. Only subsequent edits are staged.
+Use `ldl_links` to check typed relationships in scope and `ldl_impact`
+with `incoming: true` to trace those links backward.
 
 ## Agent-managed stdio
 
@@ -16,7 +23,7 @@ messages and stderr carries startup details. The process exits on EOF.
 Call `ldl_files` with `{}` to check the scope. Use `ldl_get` with
 `{"kind":"requirement","id":"D1"}` to inspect the first discount rule.
 In a multi-file session include the listed `file` when needed to select it.
-[Workspace and query parameters](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.8.1/docs/editing.md#workspace-queries).
+[Workspace and query parameters](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.9.0/docs/editing.md#workspace-queries).
 
 ## Streamable HTTP
 
@@ -41,7 +48,7 @@ Invoke-RestMethod -Method Post -Uri $server.stopUrl -Headers $headers
 
 To close one HTTP session and discard its unsaved edits, send DELETE
 to the MCP URL with the Authorization and `Mcp-Session-Id` headers.
-[Transport, tools and shutdown](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.8.1/docs/editing.md#mcp).
+[Transport, tools and shutdown](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.9.0/docs/editing.md#mcp).
 
 ## Review one staged transaction
 
@@ -77,4 +84,4 @@ hash as `ifSha256`, or discard with `ldl_discard`. Use `ldl_undo`
 and `ldl_redo` for the staged transaction. If disk changes while the
 buffer is dirty, inspect the diff before discarding or reconciling the
 draft. Use `ldl_save_all` for multiple dirty files.
-[Complete tool inventory](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.8.1/docs/editing.md#tool-reference).
+[Complete tool inventory](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.9.0/docs/editing.md#tool-reference).
